@@ -247,7 +247,7 @@ def main():
     pages = [
         'index.html', 'privacy.html', 'terms.html', 'delete-account.html', 'pricing.html', 'review/index.html',
         'privacy-2026-10g.html', 'terms-2026-10-15.html',
-        'faq.html', 'how-it-works.html', 'support.html', 'subscribe.html', 'account.html',
+        'faq.html', 'how-it-works.html', 'support.html', 'about.html', 'subscribe.html', 'account.html',
         'account/index.html', 'billing/success.html', 'billing/cancel.html', 'auth/action.html',
     ]
     missing = []
@@ -290,6 +290,45 @@ def main():
             fail(f'sitemap lastmod for {loc} is not {day}')
         else:
             ok(f'sitemap {loc} lastmod {day}')
+    about = read('about.html')
+    for needle in (
+        "Hi, I'm Robert, the owner and builder of PayAviator.",
+        'I first built it to keep track of my bills.',
+        'Then I added work-hours tracking alongside it.',
+        'it was suggested that I expand it to connect real bank accounts, so the app would work properly.',
+        'I refined it through many rounds of testing.',
+        'PayAviator keeps bills, work hours, and bank balances and transactions in one simple place.',
+        'Connecting a financial account is optional.',
+        'Organize recurring bills, due dates, payments and income in one place.',
+        'Keep track of paycheck information and work hours alongside your bills.',
+        'See balances and transactions from the accounts you connect.',
+        'If you choose to connect a bank, PayAviator uses Plaid.',
+        'You sign in to your bank through Plaid, so PayAviator never sees or stores your bank password, and what data is available depends on your bank.',
+        'For details, see our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.',
+        'Questions, ideas, or something not working? Email me at',
+        'support@payaviator.app',
+        'not affiliated with any gambling or Aviator game sites',
+    ):
+        if needle not in about:
+            fail('about.html missing: ' + needle)
+        else:
+            ok('about.html has: ' + needle[:64])
+    if re.search(r'assistant|artificial intelligence|\bAI\b|payaviator\.com', about, re.I):
+        fail('about.html names AI or the other domain')
+    else:
+        ok('about.html does not name AI or the other domain')
+    repeated = [
+        'Those sentences are from',
+        'Bank data comes through Plaid; we never see your bank password.',
+        'does not require you to give your online-banking password',
+        'Bank data depends on Plaid and your bank.',
+        'uses Plaid to facilitate that connection',
+    ]
+    hit = [p for p in repeated if p in about]
+    if hit:
+        fail('about.html still repeats bank lines: ' + '; '.join(hit))
+    else:
+        ok('about.html states the bank connection once')
     support = read('support.html')
     plain = 'PayAviator is independently operated. Support is not monitored continuously. We aim to respond to support requests within 72 hours. Some issues require additional investigation and may take longer to resolve. For urgent banking issues or suspected fraud, contact your bank directly.'
     for rel, text in (('support.html', support), ('faq.html', faq), ('terms.html', terms)):
@@ -317,7 +356,7 @@ def main():
         fail('review map does not say the Ohio LLC is unregistered and formed alone')
     elif '420600' not in review or 'not a production release' not in review and 'Production is not eligible' not in review:
         fail('review map does not record the closed-test build or the production hold')
-    elif re.search(r'assistant|Ask PayAviator|artificial intelligence|\bAI\b', review + privacy + terms + faq + read('support.html')):
+    elif re.search(r'assistant|Ask PayAviator|artificial intelligence|\bAI\b', review + privacy + terms + faq + read('support.html') + read('about.html')):
         fail('AI or an assistant is still described on a review or policy page')
     elif re.search(r'\bmother\b|co-owner|incorporated|C&R Digital', review + privacy + terms, re.I):
         fail('review or policy names a co-owner or an already formed company')
