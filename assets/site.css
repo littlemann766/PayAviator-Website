@@ -518,12 +518,14 @@ details.more-d[open]>summary{margin-bottom:8px}
 .about-copy{max-width:760px}
 .about-copy h2{margin-top:1.15em}
 .about-copy h2:first-of-type{margin-top:0}
-.about-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.8vw,16px);margin:4px 0 12px}
-.about-facts .card{min-width:0;padding:clamp(8px,1.6vw,18px);text-align:center}
-.about-facts .chip{width:clamp(28px,8vw,44px);height:clamp(28px,8vw,44px);margin:0 auto clamp(6px,1.4vw,10px)}
-.about-facts .chip svg{width:clamp(16px,4.2vw,22px);height:clamp(16px,4.2vw,22px)}
-.about-facts h3{margin:0;font-size:clamp(13px,3.2vw,18px);line-height:1.15}
-.about-points{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
-.about-points li{margin:0;padding-left:0}
+.about-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1.2vw,16px);margin:4px 0 8px}
+.about-facts .card{min-width:0;padding:clamp(6px,1.2vw,18px);text-align:left}
+.about-facts .chip{width:clamp(24px,7vw,40px);height:clamp(24px,7vw,40px);margin:0 0 clamp(4px,1vw,10px)}
+.about-facts .chip svg{width:clamp(14px,3.6vw,20px);height:clamp(14px,3.6vw,20px)}
+.about-facts h3{margin:0 0 .28em;font-size:clamp(12px,3vw,18px);line-height:1.15}
+.about-facts p{margin:0;font-size:clamp(9px,2.8vw,15.5px);line-height:1.3;overflow-wrap:normal;word-break:normal}
+@media (max-width:420px){
+  .about-facts{width:calc(100% + 20px);margin-left:-10px}
+}
 .about-copy a[href^="mailto:"]{overflow-wrap:anywhere}
 .about-note{margin-bottom:0}
