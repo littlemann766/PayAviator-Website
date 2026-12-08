@@ -513,3 +513,17 @@ details.more-d[open]>summary{margin-bottom:8px}
   .swipe-hint{font-size:0;color:transparent}
   .swipe-hint::after{content:attr(data-desktop);font-size:14px;font-weight:800;color:var(--amber)}
 }
+
+/* About: facts and policy links stay in a row and shrink to fit. */
+.about-copy{max-width:760px}
+.about-copy h2{margin-top:1.15em}
+.about-copy h2:first-of-type{margin-top:0}
+.about-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.8vw,16px);margin:4px 0 12px}
+.about-facts .card{min-width:0;padding:clamp(8px,1.6vw,18px);text-align:center}
+.about-facts .chip{width:clamp(28px,8vw,44px);height:clamp(28px,8vw,44px);margin:0 auto clamp(6px,1.4vw,10px)}
+.about-facts .chip svg{width:clamp(16px,4.2vw,22px);height:clamp(16px,4.2vw,22px)}
+.about-facts h3{margin:0;font-size:clamp(13px,3.2vw,18px);line-height:1.15}
+.about-points{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.about-points li{margin:0;padding-left:0}
+.about-copy a[href^="mailto:"]{overflow-wrap:anywhere}
+.about-note{margin-bottom:0}

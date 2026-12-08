@@ -28,7 +28,7 @@ function intro() {
 
 function shell(cardNode) {
   root.replaceChildren(h('div', { class: 'si-wrap' }, intro(), cardNode),
-    h('p', { class: 'si-foot' }, h('a', { href: '../index.html', text: '\u2190 Back to payaviator.app' }), ' \u00b7 ', '\u00a9 2026 PayAviator \u00b7 ', h('a', { href: '../privacy.html', text: 'Privacy' }), ' \u00b7 ', h('a', { href: '../terms.html', text: 'Terms' }), ' \u00b7 support@payaviator.app'));
+    h('p', { class: 'si-foot' }, h('a', { href: '../index.html', text: '\u2190 Back to payaviator.app' }), ' \u00b7 ', '\u00a9 2026 PayAviator \u00b7 ', h('a', { href: '../about.html', text: 'About' }), ' \u00b7 ', h('a', { href: '../privacy.html', text: 'Privacy' }), ' \u00b7 ', h('a', { href: '../terms.html', text: 'Terms' }), ' \u00b7 support@payaviator.app'));
 }
 
 function goHome() { location.replace('index.html'); }
