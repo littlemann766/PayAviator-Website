@@ -308,6 +308,18 @@ def main():
         'Questions, ideas, or something not working? Email me at',
         'support@payaviator.app',
         'not affiliated with any gambling or Aviator game sites',
+        'PayAviator is operated by Robert Lawson, an independent developer in Ohio, USA.',
+        'Plaid access tokens are encrypted at rest (AES-256) and are never sent to your phone.',
+        'encrypted in transit using HTTPS',
+        'Every request for connected-account data is authenticated with your sign-in',
+        'PayAviator does not sell your personal information, and PayAviator shows no ads.',
+        'has not had an independent security audit or penetration test yet',
+        'Connected bank data is stored so it can sync.',
+        'deleted when you disconnect that bank or delete your account',
+        'Deleting your account does not cancel Plus.',
+        'cancel it in Google Play',
+        'version 2026-11a, effective November 9, 2026',
+        'Operated by Robert Lawson',
     ):
         if needle not in about:
             fail('about.html missing: ' + needle)
