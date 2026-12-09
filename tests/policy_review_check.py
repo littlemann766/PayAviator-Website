@@ -317,6 +317,7 @@ def main():
         'Connected bank data is stored so it can sync.',
         'deleted when you disconnect that bank or delete your account',
         'Deleting your account does not cancel Plus.',
+        'The database is backed up automatically every day. Each backup is encrypted before it is stored, copies are kept with two separate providers, and restoring from a backup has been tested.',
         'cancel it in Google Play',
         'Operated by Robert Lawson',
     ):
