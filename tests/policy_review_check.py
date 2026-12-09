@@ -318,13 +318,16 @@ def main():
         'deleted when you disconnect that bank or delete your account',
         'Deleting your account does not cancel Plus.',
         'cancel it in Google Play',
-        'version 2026-11a, effective November 9, 2026',
         'Operated by Robert Lawson',
     ):
         if needle not in about:
             fail('about.html missing: ' + needle)
         else:
             ok('about.html has: ' + needle[:64])
+    if 'Which policy is current' in about or 'effective November 9, 2026' in about:
+        fail('about.html still shows a policy version or effective date')
+    else:
+        ok('about.html does not show a policy version or effective date')
     if re.search(r'assistant|artificial intelligence|\bAI\b|payaviator\.com', about, re.I):
         fail('about.html names AI or the other domain')
     else:
