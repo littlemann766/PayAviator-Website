@@ -46,7 +46,9 @@
 <script>
 (function(){
   var KEY='AIzaSyAcMkfgXQps-FaRC-hbQzwFOiPRI1wlEPk', API='https://identitytoolkit.googleapis.com/v1/accounts:';
-  try{var _k=new URLSearchParams(location.search).get('apiKey');if(_k&&/^AIza[0-9A-Za-z_-]{30,}$/.test(_k))KEY=_k;}catch(e){}
+  // Only PayAviator's own keys are accepted from the link: a link carrying another project's key would make
+  // this PayAviator-branded page send the new password to that project.
+  try{var _k=new URLSearchParams(location.search).get('apiKey');if(_k==='AIzaSyAJ72nfiPWkccGTAzMd0XGODCjabSqFRyM'||_k==='AIzaSyAcMkfgXQps-FaRC-hbQzwFOiPRI1wlEPk')KEY=_k;}catch(e){}
   var q=new URLSearchParams(location.search), mode=q.get('mode'), code=q.get('oobCode');
   var card=document.getElementById('card');
   var SUP='<a href="mailto:support@payaviator.app">support@payaviator.app</a>';
@@ -68,7 +70,7 @@
       .catch(function(){throw 'NET'})
       .then(function(r){return r.json().then(function(j){if(!r.ok)throw (j.error&&j.error.message)||'ERR';return j})});
   };
-  var cont=function(){var c=q.get('continueUrl');try{var u=new URL(c);if(u.protocol==='https:')return '<p><a class="btn small" href="'+esc(u.href)+'">Continue</a></p>'}catch(e){}return ''};
+  var cont=function(){var c=q.get('continueUrl');try{var u=new URL(c);if(u.protocol==='https:'&&/^(www\.)?payaviator\.(app|co)$/.test(u.hostname))return '<p><a class="btn small" href="'+esc(u.href)+'">Continue</a></p>'}catch(e){}return ''};
   if(!code||!mode){fail('MISSING');return}
   if(mode==='verifyEmail'||mode==='verifyAndChangeEmail'){
     call('update',{oobCode:code}).then(function(){show(mode==='verifyEmail'?'Email verified':'Email changed','<p>'+(mode==='verifyEmail'?'Email verified. You can go back to the PayAviator app and sign in.':'Your email has been verified and changed. You can go back to the PayAviator app and sign in with it.')+'</p>'+cont())}).catch(fail);
