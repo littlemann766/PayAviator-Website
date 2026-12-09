@@ -308,11 +308,27 @@ def main():
         'Questions, ideas, or something not working? Email me at',
         'support@payaviator.app',
         'not affiliated with any gambling or Aviator game sites',
+        'PayAviator is operated by Robert Lawson, an independent developer in Ohio, USA.',
+        'Plaid access tokens are encrypted at rest (AES-256) and are never sent to your phone.',
+        'encrypted in transit using HTTPS',
+        'Every request for connected-account data is authenticated with your sign-in',
+        'PayAviator does not sell your personal information, and PayAviator shows no ads.',
+        'has not had an independent security audit or penetration test yet',
+        'Connected bank data is stored so it can sync.',
+        'deleted when you disconnect that bank or delete your account',
+        'Deleting your account does not cancel Plus.',
+        'The database is backed up automatically every day. Each backup is encrypted before it is stored, copies are kept with two separate providers, and restoring from a backup has been tested.',
+        'cancel it in Google Play',
+        'Operated by Robert Lawson',
     ):
         if needle not in about:
             fail('about.html missing: ' + needle)
         else:
             ok('about.html has: ' + needle[:64])
+    if 'Which policy is current' in about or 'effective November 9, 2026' in about:
+        fail('about.html still shows a policy version or effective date')
+    else:
+        ok('about.html does not show a policy version or effective date')
     if re.search(r'assistant|artificial intelligence|\bAI\b|payaviator\.com', about, re.I):
         fail('about.html names AI or the other domain')
     else:

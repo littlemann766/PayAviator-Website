@@ -527,5 +527,10 @@ details.more-d[open]>summary{margin-bottom:8px}
 @media (max-width:420px){
   .about-facts{width:calc(100% + 20px);margin-left:-10px}
 }
-.about-copy a[href^="mailto:"]{overflow-wrap:anywhere}
+.about-copy a[href^="mailto:"]{overflow-wrap:normal;word-break:normal}
+.trust-list{display:grid;gap:12px;margin:8px 0 4px}
+.trust-list article{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(12px,2.4vw,18px)}
+.trust-list h3{margin:0 0 .35em;font-size:clamp(16px,4vw,18px);line-height:1.25}
+.trust-list p{margin:0;overflow-wrap:normal;word-break:normal}
+.foot-meta{overflow-wrap:normal;word-break:normal}
 .about-note{margin-bottom:0}
