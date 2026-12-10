@@ -1,7 +1,7 @@
 /* Firebase web Auth (Google + email only; no phone). Loads the Firebase SDK the same way the site's assets/billing.js does
    (ESM from www.gstatic.com, same public web config / project payaviator-app). Demo mode never loads Firebase. */
 const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
-const FB_CONFIG = { apiKey: 'AIzaSyAJ72nfiPWkccGTAzMd0XGODCjabSqFRyM', authDomain: 'payaviator-app.firebaseapp.com', projectId: 'payaviator-app', storageBucket: 'payaviator-app.firebasestorage.app', messagingSenderId: '1015603414892' }; // public by design
+const FB_CONFIG = { apiKey: 'AIzaSyAcMkfgXQps-FaRC-hbQzwFOiPRI1wlEPk', authDomain: 'payaviator-app.firebaseapp.com', projectId: 'payaviator-app', storageBucket: 'payaviator-app.firebasestorage.app', messagingSenderId: '1015603414892' }; // public by design
 export const COOLDOWN_MS = 60000;
 const RESEND_KEY = 'pa_resend_at';
 

@@ -48,7 +48,7 @@
   var KEY='AIzaSyAcMkfgXQps-FaRC-hbQzwFOiPRI1wlEPk', API='https://identitytoolkit.googleapis.com/v1/accounts:';
   // Only PayAviator's own keys are accepted from the link: a link carrying another project's key would make
   // this PayAviator-branded page send the new password to that project.
-  try{var _k=new URLSearchParams(location.search).get('apiKey');if(_k==='AIzaSyAJ72nfiPWkccGTAzMd0XGODCjabSqFRyM'||_k==='AIzaSyAcMkfgXQps-FaRC-hbQzwFOiPRI1wlEPk')KEY=_k;}catch(e){}
+  // Always use the web (browser) key. Older emailed links may carry the Android key in apiKey=, which is restricted to the Android app and does not work from a browser.
   var q=new URLSearchParams(location.search), mode=q.get('mode'), code=q.get('oobCode');
   var card=document.getElementById('card');
   var SUP='<a href="mailto:support@payaviator.app">support@payaviator.app</a>';

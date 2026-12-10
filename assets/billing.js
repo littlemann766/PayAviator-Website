@@ -4,7 +4,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
 const API = 'https://api.payaviator.app';
-const app = initializeApp({ apiKey: 'AIzaSyAJ72nfiPWkccGTAzMd0XGODCjabSqFRyM', authDomain: 'payaviator-app.firebaseapp.com', projectId: 'payaviator-app', storageBucket: 'payaviator-app.firebasestorage.app', messagingSenderId: '1015603414892' });
+const app = initializeApp({ apiKey: 'AIzaSyAcMkfgXQps-FaRC-hbQzwFOiPRI1wlEPk', authDomain: 'payaviator-app.firebaseapp.com', projectId: 'payaviator-app', storageBucket: 'payaviator-app.firebasestorage.app', messagingSenderId: '1015603414892' });
 const auth = getAuth(app);
 const gProvider = new GoogleAuthProvider();
 gProvider.setCustomParameters({ prompt: 'select_account' });
